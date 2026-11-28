@@ -23,7 +23,7 @@ h1,h2,.serif{font-family:"Cormorant Garamond",Georgia,serif;font-weight:700}
 @keyframes up{from{opacity:0;transform:translateY(24px)}}
 .pop .ar{font-size:36px;line-height:1.5;color:#F3D685}
 .pop .lat{font:italic 500 22px "Cormorant Garamond",serif;margin:0 0 14px}
-.pop .lbl{display:block;opacity:.85;text-align:center;margin:0 0 8px}.tin{width:100%;text-align:center;font:700 24px "Cormorant Garamond",serif;color:#fff;background:#ffffff1f;border:1px solid #E3BE5C99;border-radius:14px;padding:10px 12px}.tin::placeholder{color:#ffffffa6;font-weight:500}.pop .hint{display:block;margin-top:14px;font-size:14px;opacity:.8}
+.pop .lbl{display:block;opacity:.85;text-align:center;margin:0 0 8px}.tin{width:100%;text-align:center;font:700 24px "Cormorant Garamond",serif;color:#fff;background:#ffffff1f;border:1px solid #E3BE5C99;border-radius:14px;padding:10px 12px}.tnm{display:block;font:700 30px/1.2 "Cormorant Garamond",serif;color:#fff;margin:0 0 4px;overflow-wrap:anywhere}.pop .hint{display:block;margin-top:14px;font-size:14px;opacity:.8}
 .btn{display:inline-block;border:0;border-radius:999px;padding:13px 26px;font:600 16px Figtree,sans-serif;text-decoration:none;cursor:pointer;background:linear-gradient(135deg,#E3BE5C,#BE9638);color:#2A2110}
 .btn.alt{background:var(--teal);color:var(--ivory)}.btn.out{background:transparent;color:var(--teal);border:1.5px solid var(--teal)}
 :focus-visible{outline:3px solid var(--gold);outline-offset:3px}
@@ -62,8 +62,8 @@ footer b{font-size:16px}
   <div class="pop">
     <div class="ar">أهلاً وسهلاً</div>
     <p class="lat">Ahlan wa sahlan</p>
-    <label for="tamu" class="lbl">Kepada Yth.</label>
-    <input id="tamu" class="tin" placeholder="Tulis nama Anda" autocomplete="name" maxlength="60">
+    <span class="lbl">Kepada Yth.</span>
+    <strong id="tamu" class="tnm">Bapak/Ibu/Saudara/i</strong>
     <span class="hint">Silakan gulir ke bawah ↓</span>
   </div>
 </header>
@@ -136,7 +136,7 @@ var WA="6285156311261",YT="";
   var $=function(i){return document.getElementById(i)};
   function toast(t){var e=$("toast");e.textContent=t;e.className="toast on";setTimeout(function(){e.className="toast"},2200)}
   var to="";try{to=(new URLSearchParams(location.search).get("to")||"").trim().slice(0,60)}catch(e){}
-  if(to){$("tamu").value=to;$("nm").value=to}$("tamu").oninput=function(){$("nm").value=this.value};
+  if(to){$("tamu").textContent=to;$("nm").value=to}
   if(YT){$("vid").innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+YT+'" allow="encrypted-media;picture-in-picture;fullscreen" allowfullscreen></iframe>'}
   var h="";["Sen","Sel","Rab","Kam","Jum","Sab","Min"].forEach(function(d){h+="<b>"+d+"</b>"});h+="<i></i>";
   for(var d=1;d<=31;d++){h+=d===26?'<i class="on"><span>26</span></i>':'<i'+(d%7===6?' class="s"':'')+'>'+d+'</i>'}
